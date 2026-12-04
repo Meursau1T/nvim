@@ -12,13 +12,30 @@ vim.cmd([[
 
 -- neovide配置
 if vim.g.neovide then
-  vim.o.guifont = "OperatorMono Nerd Font:h13"
+  vim.o.guifont = "FiraCode Nerd Font Mono:h16"
   vim.g.neovide_cursor_vfx_mode = "pixiedust"
-  vim.g.neovide_floating_shadow = false -- 内部面板和StatusLine是否有阴影
+  -- vim.g.neovide_floating_shadow = false -- 内部面板和StatusLine是否有阴影
   -- 从系统剪切板中粘贴
   vim.cmd([[
     noremap <C-S-v> "+p
   ]])
+  -- macos remap control and command
+  local map = vim.keymap.set
+  local opts = { noremap = true, silent = true }
+
+  map({"n", "i", "v", "x", "t"}, "<D-c>", "<C-c>", opts)
+  map({"n", "i", "v", "x", "t"}, "<D-u>", "<C-u>", opts)
+  map({"n", "i", "v", "x", "t"}, "<D-d>", "<C-d>", opts)
+  map({"n", "i", "v", "x", "t"}, "<D-w>", "<C-w>", opts)
+  map({"n", "i", "v", "x", "t"}, "<D-a>", "<C-a>", opts)
+  map({"n", "i", "v", "x", "t"}, "<D-e>", "<C-e>", opts)
+  map({"n", "i", "v", "x", "t"}, "<D-f>", "<C-f>", opts)
+  map({"n", "i", "v", "x", "t"}, "<D-b>", "<C-b>", opts)
+  map({"n", "i", "v", "x", "t"}, "<D-n>", "<C-n>", opts)
+  map({"n", "i", "v", "x", "t"}, "<D-p>", "<C-p>", opts)
+  -- 剪切板
+  -- map({"n", "i", "v", "c", "t"}, "<D-v>", paste, { silent = true, desc = "Paste" })
+  -- map("v", "<D-c>", '"+y', opts)  -- 额外确保 Cmd+C 复制到系统剪切板
 end
 
 -- 常用系统配置
