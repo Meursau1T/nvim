@@ -1,18 +1,17 @@
--- node verion
-local fnm_node_path = '/Users/xinfu.wang/.local/share/fnm/aliases/latest/bin'
-vim.env.PATH = fnm_node_path .. ':' .. vim.env.PATH
+-- node 配置（双端兼容：走 fnm default 别名，切换 node 版本无需改配置）
+local platform = require('platform')
+vim.env.PATH = platform.node_path_entry .. platform.path_sep .. vim.env.PATH
 
-vim.g.node_host_prog = fnm_node_path .. '/node'
-
--- python配置
-vim.cmd([[
-    let g:python3_host_prog='C:/Users/MeursaulT/scoop/apps/python/current/python.exe'
-    let g:python_host_prog='C:/Users/MeursaulT/scoop/apps/python/current/python.exe'
-]])
+vim.g.node_host_prog = platform.node_bin
 
 -- neovide配置
 if vim.g.neovide then
-  vim.o.guifont = "FiraCode Nerd Font Mono:h16"
+  -- 双端字体：各平台优先用已装字体，h16 绑在各自主字体上
+  if platform.is_windows then
+    vim.o.guifont = "FiraCode Nerd Font Mono,CaskaydiaCove Nerd Font Mono:h16"
+  else
+    vim.o.guifont = "CaskaydiaCove Nerd Font Mono,FiraCode Nerd Font Mono:h16"
+  end
   vim.g.neovide_cursor_vfx_mode = "pixiedust"
   -- vim.g.neovide_floating_shadow = false -- 内部面板和StatusLine是否有阴影
   -- 从系统剪切板中粘贴
@@ -40,14 +39,10 @@ end
 
 -- 常用系统配置
 vim.g.mapleader = ','
-vim.g.directory = '$HOME/.vim/tmp/'    -- 设置directory，避免出现无法新建swap文件夹的错误
 vim.opt.vb = true -- 禁用响铃
-vim.g.novisualbell = true -- 禁用屏幕闪烁
 vim.g.backspace = 2
 vim.cmd([[
-    syntax enable
     set number
-    set showcmd
 ]])
 vim.opt.encoding = 'utf-8'
 vim.opt.mouse = 'a' -- 允许终端鼠标滚动与复制
@@ -58,7 +53,6 @@ vim.opt.langmenu = 'en_US'
 
 -- Format settings
 vim.cmd([[
-    filetype indent on
     set cindent
     set showmatch
     set wildmenu
@@ -73,8 +67,7 @@ vim.opt.wildmode = 'longest:list'
 -- Reset keymap
 vim.opt.virtualedit = 'onemore'
 
--- Lightline settings
-vim.opt.laststatus = 2
+-- lualine settings
 vim.cmd [[
   set noshowmode
 ]] --不再在最下行显示输入模式，因为有状态栏

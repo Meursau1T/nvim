@@ -1,6 +1,6 @@
 -- lazy.nvim
 local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
-if not vim.loop.fs_stat(lazypath) then
+if not vim.uv.fs_stat(lazypath) then
   vim.fn.system({
     "git",
     "clone",
@@ -67,18 +67,9 @@ require("lazy").setup({
       })
     end,
   },
-  -- {
-  --   "MeanderingProgrammer/render-markdown.nvim",
-  --   ft = { "markdown" },
-  --   dependencies = { "nvim-treesitter/nvim-treesitter", "echasnovski/mini.nvim" },
-  --   opts = {},
-  -- },
   {
     "OXY2DEV/markview.nvim",
     lazy = false,
-
-    -- Completion for `blink.cmp`
-    -- dependencies = { "saghen/blink.cmp" },
   },
   {
     "esmuellert/vscode-diff.nvim",
@@ -86,161 +77,8 @@ require("lazy").setup({
     dependencies = { "MunifTanjim/nui.nvim" },
   },
   -- {
-  --   "HiPhish/rainbow-delimiters.nvim", -- 彩虹括号
-  --   ft = { "lua", "javascript", "typescript", "javascriptreact", "typescriptreact", "scheme" },
-  --   init = function()
-  --     vim.g.rainbow_delimiters = {
-  --       query = {
-  --         [""] = "rainbow-delimiters",
-  --         scheme = 'rainbow-delimiters',
-  --         lua = "rainbow-blocks",
-  --       },
-  --       priority = {
-  --         [""] = 110,
-  --         lua = 210,
-  --       },
-  --       highlight = {
-  --         "RainbowDelimiterRed",
-  --         "RainbowDelimiterYellow",
-  --         "RainbowDelimiterBlue",
-  --         "RainbowDelimiterOrange",
-  --         "RainbowDelimiterGreen",
-  --         "RainbowDelimiterViolet",
-  --         "RainbowDelimiterCyan",
-  --       },
-  --     }
-  --   end,
-  --   config = function()
-  --     local rd = require("rainbow-delimiters")
-  --     vim.g.rainbow_delimiters = vim.tbl_deep_extend("force", vim.g.rainbow_delimiters or {}, {
-  --       strategy = {
-  --         [""] = rd.strategy["global"],
-  --         vim = rd.strategy["local"],
-  --       },
-  --     })
-  --   end,
-  -- },
-  {
-    "williamboman/mason.nvim",
-    event = { "BufReadPre", "BufNewFile" },
-    opts = {},
-  },
-  -- {
-  --   "neovim/nvim-lspconfig", -- LSP基础
+  --   "williamboman/mason.nvim",
   --   event = { "BufReadPre", "BufNewFile" },
-  --   config = function()
-  --     local on_attach = function(_, _)
-  --       vim.diagnostic.config({
-  --         virtual_text = true,
-  --         signs = false,
-  --         underline = true,
-  --         update_in_insert = false,
-  --         severity_sort = false,
-  --       })
-  --     end
-  --
-  --     vim.lsp.config("tsgo", {
-  --       on_attach = on_attach,
-  --       filetypes = { "typescript", "typescriptreact", "typescript.tsx", "javascript", "javascriptreact" },
-  --       root_markers = { "tsconfig.json", "jsconfig.json", "package.json", ".git", "tsconfig.base.json" },
-  --       cmd = { "/Users/xinfu.wang/.local/share/fnm/aliases/default/bin/tsgo", "--lsp", "--stdio" },
-  --       init_options = {
-  --         plugins = {
-  --           {
-  --             name = "@vue/typescript-plugin",
-  --             location = "/Users/xinfu.wang/.local/share/fnm/aliases/default/lib/node_modules",
-  --             languages = { "vue" },
-  --           },
-  --         },
-  --       },
-  --     })
-  --     vim.lsp.enable({ "tsgo" })
-  --
-  --     vim.lsp.config("csharp_ls", {
-  --       on_attach = on_attach,
-  --     })
-  --     vim.lsp.enable({ "csharp_ls" })
-  --
-  --     vim.lsp.enable({ "scheme_langserver" })
-  --   end,
-  -- },
-  -- {
-  --   "hrsh7th/nvim-cmp", -- Completion
-  --   event = "InsertEnter",
-  --   dependencies = {
-  --     "hrsh7th/cmp-buffer",
-  --     "hrsh7th/cmp-nvim-lsp",
-  --     "onsails/lspkind-nvim",
-  --   },
-  --   config = function()
-  --     local cmp_ok, cmp = pcall(require, "cmp")
-  --     if not cmp_ok then
-  --       return
-  --     end
-  --
-  --     local lspkind_ok, lspkind = pcall(require, "lspkind")
-  --     if not lspkind_ok then
-  --       return
-  --     end
-  --
-  --     cmp.setup({
-  --       mapping = cmp.mapping.preset.insert({
-  --         ["<C-d>"] = cmp.mapping.scroll_docs(-4),
-  --         ["<C-f>"] = cmp.mapping.scroll_docs(4),
-  --         ["<C-Space>"] = cmp.mapping.complete(),
-  --         ["<C-e>"] = cmp.mapping.close(),
-  --         ["<CR>"] = cmp.mapping.confirm({
-  --           behavior = cmp.ConfirmBehavior.Replace,
-  --           select = true,
-  --         }),
-  --       }),
-  --       sources = cmp.config.sources({
-  --         { name = "nvim_lsp" },
-  --         { name = "buffer" },
-  --       }),
-  --       formatting = {
-  --         format = lspkind.cmp_format({
-  --           with_text = false,
-  --           maxwidth = 50,
-  --         }),
-  --       },
-  --     })
-  --
-  --     vim.cmd([[
-  --       set completeopt=menuone,noinsert,noselect
-  --       highlight! default link CmpItemKind CmpItemMenuDefault
-  --     ]])
-  --   end,
-  -- },
-  -- {
-  --   "glepnir/lspsaga.nvim",
-  --   event = "LspAttach",
-  --   config = function()
-  --     local ok, saga = pcall(require, "lspsaga")
-  --     if not ok then
-  --       return
-  --     end
-  --
-  --     saga.setup({
-  --       server_filetype_map = {},
-  --       lightbulb = {
-  --         enable = false,
-  --       },
-  --     })
-  --
-  --     local opts = { noremap = true, silent = true }
-  --     vim.keymap.set("n", "K", "<Cmd>Lspsaga hover_doc<cr>", opts)
-  --     vim.keymap.set("n", "<C-k>", "<Cmd>Lspsaga show_line_diagnostics<cr>", opts)
-  --     vim.keymap.set("n", "T", "<Cmd>Lspsaga term_toggle<cr>", opts)
-  --     vim.keymap.set("n", "gd", "<Cmd>Lspsaga goto_definition<cr>", opts)
-  --     vim.keymap.set("n", "gr", "<Cmd>Lspsaga rename<cr>", opts)
-  --     vim.keymap.set("n", "go", "<Cmd>Lspsaga outline<cr>", opts)
-  --   end,
-  -- },
-  -- {
-  --   "folke/todo-comments.nvim",
-  --   event = { "BufReadPost", "BufNewFile" },
-  --   dependencies = { "nvim-lua/plenary.nvim" },
   --   opts = {},
   -- },
   {
@@ -276,6 +114,7 @@ require("lazy").setup({
       picker = { enabled = true },
       scroll = { enabled = true },
       image = { enabled = true },
+      terminal = { enabled = true },
     },
     keys = {
       { "<leader>gg", function() require("snacks").lazygit() end, desc = "Lazygit" },
@@ -304,8 +143,56 @@ require("lazy").setup({
         end,
         desc = "Explorer",
       },
+      { "T", function() require("snacks").terminal.toggle() end, desc = "Toggle terminal" }, -- 原 lspsaga T
       { "]]", function() require("snacks").words.jump(vim.v.count1) end, desc = "Next Reference", mode = { "n", "t" } },
       { "[[", function() require("snacks").words.jump(-vim.v.count1) end, desc = "Prev Reference", mode = { "n", "t" } },
     },
   },
 }, { defaults = { lazy = true }, })
+
+-- 原生 LSP 配置（0.11+ 内置 vim.lsp.config/enable，无需 nvim-lspconfig 插件）
+-- 诊断显示（virtual_lines 为 0.11+ 增强：当前行内嵌显示完整诊断）
+vim.diagnostic.config({
+  virtual_text = true,
+  virtual_lines = { current_line = true },
+  signs = false,
+  underline = true,
+  update_in_insert = false,
+  severity_sort = false,
+})
+
+-- TS/JS/Vue：使用本机 npm 全局的 typescript-language-server（tsgo 未安装）
+local platform = require('platform')
+vim.lsp.config("ts_ls", {
+  cmd = { platform.ts_server_cmd, "--stdio" },
+  filetypes = { "javascript", "javascriptreact", "typescript", "typescriptreact", "vue" },
+  root_markers = { "tsconfig.json", "jsconfig.json", "package.json", ".git" },
+  init_options = {
+    plugins = {
+      {
+        name = "@vue/typescript-plugin",
+        location = platform.npm_global_modules,
+        languages = { "vue" },
+      },
+    },
+  },
+})
+vim.lsp.enable({ "ts_ls" })
+
+-- LSP 快捷键（沿用原 lspsaga 按键；K 悬浮文档为 0.11+ 原生默认，无需映射）
+vim.api.nvim_create_autocmd("LspAttach", {
+  callback = function(args)
+    local opts = { noremap = true, silent = true, buffer = args.buf }
+    vim.keymap.set("n", "<C-k>", vim.diagnostic.open_float, opts) -- 行诊断浮窗
+    vim.keymap.set("n", "gd", vim.lsp.buf.definition, opts)       -- 跳转定义
+    vim.keymap.set("n", "gr", vim.lsp.buf.rename, opts)           -- 重命名
+    vim.keymap.set("n", "go", vim.lsp.buf.document_symbol, opts)  -- 符号大纲
+
+    -- 原生 LSP 补全（替代 nvim-cmp）
+    local client = vim.lsp.get_client_by_id(args.data.client_id)
+    if client and client:supports_method("textDocument/completion") then
+      vim.lsp.completion.enable(true, client.id, args.buf, { autotrigger = true })
+    end
+  end,
+})
+vim.opt.completeopt = { "menuone", "noinsert", "popup", "fuzzy" }
