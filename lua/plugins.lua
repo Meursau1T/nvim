@@ -112,7 +112,7 @@ require("lazy").setup({
       words = { enabled = true },
       explorer = { enabled = true },
       picker = { enabled = true },
-      scroll = { enabled = true },
+      scroll = { enabled = false },
       image = { enabled = true },
       terminal = { enabled = true },
     },
